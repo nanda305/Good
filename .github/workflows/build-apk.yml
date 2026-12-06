@@ -30,6 +30,7 @@ jobs:
         run: |
           unzip -o Palala_V2.1.14_Mobile_Build.zip
           sed -i 's/package="com.palala.overlay"//g' Palala_V2.1.14_Mobile_Build/app/src/main/AndroidManifest.xml
+          sed -i 's/            isFakeBoldText = true/            paint.isFakeBoldText = true/g' Palala_V2.1.14_Mobile_Build/app/src/main/java/com/palala/overlay/*.kt
           python3 -c 'p="Palala_V2.1.14_Mobile_Build/app/src/main/java/com/palala/overlay/MainActivity.kt"; open(p,"w").write(open(p).read().replace("PALALA V2.1.14\nMAGIC","PALALA V2.1.14\\nMAGIC"))'
           wget -q https://services.gradle.org/distributions/gradle-8.4-bin.zip
           unzip -q gradle-8.4-bin.zip
