@@ -18,10 +18,12 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Configure Android SDK Licenses
+      - name: Accept All Android SDK Licenses
         run: |
           mkdir -p "$ANDROID_HOME/licenses"
-          printf "\n24333f8a63b6825ea9c5514f83c2829b004d1fee" > "$ANDROID_HOME/licenses/android-sdk-license"
+          printf "\n8933bad161af4178b1185d1a37fbf41ea5269c55\nd56f5187479451eabf01fb78af6dfcb131a6481e\n24333f8a63b6825ea9c5514f83c2829b004d1fee\n" > "$ANDROID_HOME/licenses/android-sdk-license"
+          printf "\n84831b9409646a918e30573bab4c9c91346d8abd\n504667f4c0de7af1a06de9f4b1727b84351f2910\n" > "$ANDROID_HOME/licenses/android-sdk-preview-license"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
 
       - name: Extract and Build Debug APK
         run: |
@@ -31,11 +33,10 @@ jobs:
           unzip -q gradle-8.4-bin.zip
           cd Palala_V2.1.14_Mobile_Build
           echo "sdk.dir=$ANDROID_HOME" > local.properties
-          ../gradle-8.4/bin/gradle assembleDebug --no-daemon
+          ../gradle-8.4/bin/gradle assembleDebug --no-daemon --stacktrace
 
       - name: Upload Palala APK
         uses: actions/upload-artifact@v4
         with:
           name: Palala-V2.1.14-APK
           path: Palala_V2.1.14_Mobile_Build/app/build/outputs/apk/debug/app-debug.apk
-          
