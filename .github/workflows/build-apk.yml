@@ -1,0 +1,40 @@
+name: Build Palala V2.1.14 APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.4'
+
+      - name: Extract and Build Debug APK
+        run: |
+          unzip -o Palala_V2.1.14_Mobile_Build.zip
+          sed -i 's/package="com.palala.overlay"//g' Palala_V2.1.14_Mobile_Build/app/src/main/AndroidManifest.xml
+          cd Palala_V2.1.14_Mobile_Build
+          gradle assembleDebug --no-daemon
+
+      - name: Upload Palala APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Palala-V2.1.14-APK
+          path: Palala_V2.1.14_Mobile_Build/app/build/outputs/apk/debug/app-debug.apk
